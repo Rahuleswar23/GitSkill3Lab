@@ -3,89 +3,47 @@ package com.inventory.main;
 import com.inventory.dao.ProductDAO;
 import com.inventory.entity.Product;
 
-import java.util.Scanner;
-
 public class App {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
         ProductDAO dao = new ProductDAO();
 
-        while (true) {
+        // Insert Sample Data
+        dao.saveProduct(new Product("Laptop", "Electronics", 60000, 10));
+        dao.saveProduct(new Product("Mobile", "Electronics", 20000, 15));
+        dao.saveProduct(new Product("TV", "Electronics", 40000, 5));
+        dao.saveProduct(new Product("Mouse", "Accessories", 500, 50));
+        dao.saveProduct(new Product("Keyboard", "Accessories", 1500, 30));
 
-            System.out.println("\n---- PRODUCT MENU ----");
-            System.out.println("1. Add Product");
-            System.out.println("2. View Product");
-            System.out.println("3. Update Product Price");
-            System.out.println("4. Delete Product");
-            System.out.println("5. Exit");
-            System.out.print("Enter choice: ");
+        System.out.println("---- SORT ASC ----");
+        dao.sortByPriceAsc();
 
-            int choice = sc.nextInt();
+        System.out.println("---- SORT DESC ----");
+        dao.sortByPriceDesc();
 
-            switch (choice) {
+        System.out.println("---- SORT BY QUANTITY ----");
+        dao.sortByQuantityDesc();
 
-                case 1:
-                    sc.nextLine(); // clear buffer
-                    System.out.print("Enter Product Name: ");
-                    String name = sc.nextLine();
+        System.out.println("---- PAGINATION FIRST 3 ----");
+        dao.paginationFirst3();
 
-                    System.out.print("Enter Description: ");
-                    String desc = sc.nextLine();
+        System.out.println("---- PAGINATION NEXT 3 ----");
+        dao.paginationNext3();
 
-                    System.out.print("Enter Price: ");
-                    double price = sc.nextDouble();
+        System.out.println("---- COUNT ----");
+        dao.countProducts();
 
-                    System.out.print("Enter Quantity: ");
-                    int qty = sc.nextInt();
+        System.out.println("---- COUNT AVAILABLE ----");
+        dao.countAvailableProducts();
 
-                    Product p = new Product(name, desc, price, qty);
-                    dao.saveProduct(p);
-                    System.out.println("Product Added Successfully!");
-                    break;
+        System.out.println("---- MIN MAX ----");
+        dao.minMaxPrice();
 
-                case 2:
-                    System.out.print("Enter Product ID: ");
-                    int id = sc.nextInt();
-                    Product product = dao.getProduct(id);
+        System.out.println("---- FILTER PRICE 1000 to 50000 ----");
+        dao.filterByPrice(1000, 50000);
 
-                    if (product != null) {
-                        System.out.println("Name: " + product.getName());
-                        System.out.println("Price: " + product.getPrice());
-                        System.out.println("Quantity: " + product.getQuantity());
-                    } else {
-                        System.out.println("Product Not Found!");
-                    }
-                    break;
-
-                case 3:
-                    System.out.print("Enter Product ID: ");
-                    int updateId = sc.nextInt();
-
-                    System.out.print("Enter New Price: ");
-                    double newPrice = sc.nextDouble();
-
-                    dao.updateProduct(updateId, newPrice);
-                    System.out.println("Product Updated!");
-                    break;
-
-                case 4:
-                    System.out.print("Enter Product ID: ");
-                    int deleteId = sc.nextInt();
-
-                    dao.deleteProduct(deleteId);
-                    System.out.println("Product Deleted!");
-                    break;
-
-                case 5:
-                    System.out.println("Exiting...");
-                    sc.close();
-                    System.exit(0);
-
-                default:
-                    System.out.println("Invalid Choice!");
-            }
-        }
+        System.out.println("---- NAME STARTS WITH 'M' ----");
+        dao.nameStartsWith("M");
     }
 }
